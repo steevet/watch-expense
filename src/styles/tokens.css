@@ -1,0 +1,33 @@
+/*
+ * Design tokens.
+ * White ground, black ink, vermilion for spending and overruns.
+ * Each colour is defined once with light-dark() so the app follows the OS theme,
+ * or a forced theme via data-theme="light" | "dark" on <html>.
+ */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#ffffff, #120d0b);
+  --color-ink: light-dark(#111111, #f4eee9);
+  --color-muted: light-dark(#5c5c5c, #a99d96);
+  --color-rule: light-dark(#e6e3e0, #302723);
+  --color-panel: light-dark(#f7f6f5, #1b1512);
+  --color-accent: light-dark(#ff4a1c, #ff5a2e);
+  --color-accent-ink: light-dark(#c42d07, #ff8462); /* accent dark enough for small text */
+
+  --font-display: 'Sofia Sans Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+
+  --radius: 6px;
+  --radius-sm: 4px;
+  --gutter: max(5vw, 16px);
+  --content-width: 1240px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

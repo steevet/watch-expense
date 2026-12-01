@@ -1,0 +1,48 @@
+export const EXPENSE_CATEGORIES = [
+  'Rent',
+  'Groceries',
+  'Dining',
+  'Transport',
+  'Utilities',
+  'Shopping',
+  'Entertainment',
+  'Health',
+  'Other',
+] as const;
+
+export const INCOME_SOURCES = ['Paycheque', 'Freelance', 'Scholarship', 'Gift', 'Other'] as const;
+
+export const VIEWS = ['overview', 'transactions', 'budgets', 'income', 'goals', 'history'] as const;
+export type ViewName = (typeof VIEWS)[number];
+
+export const STORAGE_KEY = 'watch-expense:v1';
+
+/** Savings rate that earns full marks in the health score. */
+export const SAVINGS_RATE_TARGET = 0.2;
+
+/** Points per health-score component; they sum to 100. */
+export const HEALTH_WEIGHTS = {
+  savings: 50,
+  budgets: 35,
+  goals: 15,
+} as const;
+
+export const TREND_MONTHS = 6;
+export const HISTORY_MONTHS = 12;
+export const OVERVIEW_BUDGET_ROWS = 6;
+export const TOAST_DURATION_MS = 6000;
+
+export const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;

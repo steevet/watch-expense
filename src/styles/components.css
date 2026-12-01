@@ -1,0 +1,597 @@
+/* Reusable UI pieces: panels, KPIs, chart, tracks, forms, tables, goals, toast. */
+
+/* Panel */
+
+.panel {
+  padding: 18px;
+  background: var(--color-panel);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+}
+
+.panel--spaced {
+  margin-top: 22px;
+}
+
+.panel--chart {
+  display: flex;
+  flex-direction: column;
+}
+
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 12px;
+}
+
+.panel__head a {
+  font-weight: 600;
+  color: var(--color-accent-ink);
+}
+
+.empty-state {
+  padding: 14px 0;
+  color: var(--color-muted);
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* KPI row */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5em), 1fr));
+  gap: 0 20px;
+  margin: 22px 0 24px;
+  border-top: 3px solid var(--color-ink);
+}
+
+.kpi {
+  padding: 12px 0 4px;
+}
+
+.kpi__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.kpi__value {
+  font: 800 clamp(34px, 4.4vw, 46px) / 1.05 var(--font-display);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi__value small {
+  font-size: 0.5em;
+  color: var(--color-muted);
+}
+
+.kpi__change {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Trend chart */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.legend__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  margin-right: 6px;
+  background: var(--color-accent);
+}
+
+.legend__line {
+  display: inline-block;
+  width: 18px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px solid var(--color-ink);
+}
+
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+}
+
+.chart > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.chart text {
+  font: 13px var(--font-body);
+  fill: var(--color-muted);
+  paint-order: stroke;
+  stroke: var(--color-panel);
+  stroke-width: 4px;
+}
+
+.chart__band {
+  fill: var(--color-rule);
+  opacity: 0.7;
+}
+
+.chart__grid {
+  stroke: var(--color-rule);
+}
+
+.chart__area {
+  fill: var(--color-accent);
+}
+
+.chart__line {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.chart__dot {
+  fill: var(--color-ink);
+  stroke: var(--color-panel);
+  stroke-width: 2;
+}
+
+.chart text.chart__label--active,
+.chart text.chart__annotation {
+  fill: var(--color-ink);
+  font-weight: 700;
+}
+
+/* Progress track */
+
+.track {
+  height: 12px;
+  overflow: hidden;
+  background: var(--color-rule);
+  border-radius: 2px;
+}
+
+.track__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--color-ink);
+}
+
+.track__fill--over {
+  background: var(--color-accent);
+}
+
+.track--unlimited {
+  background: repeating-linear-gradient(90deg, var(--color-rule) 0 6px, transparent 6px 10px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track__fill {
+    transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Budget and health rows */
+
+.budget-row,
+.health-row {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr) 9em;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.budget-row--editable {
+  grid-template-columns: 8em minmax(0, 1fr) 9em 7.5em;
+  grid-template-areas: 'name track value input';
+}
+
+.budget-row--editable .budget-row__name {
+  grid-area: name;
+}
+
+.budget-row--editable .track {
+  grid-area: track;
+}
+
+.budget-row--editable .budget-row__value {
+  grid-area: value;
+}
+
+.budget-row--editable .budget-row__input {
+  grid-area: input;
+}
+
+.budget-row--total {
+  font-weight: 700;
+  border-top: 2px solid var(--color-ink);
+}
+
+.budget-row__name,
+.health-row__name {
+  font-weight: 600;
+}
+
+.budget-row__value {
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-row__value small {
+  display: block;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.budget-row__value small.is-over {
+  font-weight: 600;
+  color: var(--color-accent-ink);
+}
+
+.health-row {
+  grid-template-columns: 7.2em minmax(0, 1fr) 3.6em;
+  gap: 2px 14px;
+}
+
+.health-row small {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+/* Forms */
+
+.form label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-error {
+  min-height: 1.4em;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent-ink);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+}
+
+.form .segmented label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  margin: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.segmented input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.segmented label:has(input:checked) {
+  color: var(--color-bg);
+  background: var(--color-ink);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* Tables */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.toolbar input {
+  flex: 1 1 13em;
+  width: auto;
+}
+
+.toolbar select {
+  flex: 0 1 11em;
+  width: auto;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 9px 8px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.table th.num,
+.table td.num {
+  text-align: right;
+}
+
+.table td.is-income,
+.table tr.is-current td:first-child {
+  font-weight: 700;
+}
+
+.table__actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mini-bar {
+  display: block;
+  height: 7px;
+  margin: 5px 0 0 auto;
+  background: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* Savings goals */
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr));
+  gap: 16px;
+}
+
+.goal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius);
+}
+
+.goal-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.goal-card__amount {
+  font: 800 34px/1 var(--font-display);
+  white-space: nowrap;
+}
+
+.goal-card__amount span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+
+.goal-card .track {
+  height: 14px;
+}
+
+.goal-card p {
+  font-size: 14px;
+}
+
+.goal-card__contribute {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.goal-card__contribute input {
+  flex: 1;
+}
+
+/* Category comparison (dumbbell rows) */
+
+.compare-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.compare-legend__dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border-radius: 50%;
+}
+
+.compare-legend__dot--prev {
+  border: 2px solid var(--color-ink);
+}
+
+.compare-legend__dot--curr {
+  background: var(--color-accent);
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr) 5.5em;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.dumbbell {
+  position: relative;
+  height: 24px;
+}
+
+.dumbbell__span {
+  position: absolute;
+  top: 11px;
+  height: 2px;
+  background: var(--color-muted);
+}
+
+.dumbbell__prev,
+.dumbbell__curr {
+  position: absolute;
+  top: 5px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+}
+
+.dumbbell__prev {
+  background: var(--color-panel);
+  border: 2px solid var(--color-ink);
+}
+
+.dumbbell__curr {
+  background: var(--color-accent);
+}
+
+/* Toast */
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 32px);
+  padding: 6px 8px 6px 16px;
+  color: var(--color-bg);
+  background: var(--color-ink);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+  transform: translateX(-50%);
+}
+
+.toast__undo {
+  min-height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Small screens */
+
+@media (max-width: 600px) {
+  .chart {
+    min-height: 270px;
+  }
+
+  .budget-row--editable {
+    grid-template-columns: minmax(0, 1fr) 7em;
+    grid-template-areas:
+      'name input'
+      'track track'
+      'value value';
+  }
+
+  .budget-row--editable .budget-row__value {
+    text-align: left;
+  }
+
+  .table {
+    font-size: 14px;
+  }
+
+  /* Tables collapse into labelled rows; each cell carries data-label. */
+  .table--stack thead {
+    display: none;
+  }
+
+  .table--stack tr {
+    display: grid;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--color-rule);
+  }
+
+  .table--stack td {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+    text-align: right;
+    border: 0;
+  }
+
+  .table--stack td::before {
+    content: attr(data-label);
+    font-size: 13px;
+    text-align: left;
+    color: var(--color-muted);
+  }
+
+  .table--stack td.table__actions {
+    justify-content: flex-end;
+  }
+
+  .table--stack td.table__actions::before {
+    content: none;
+  }
+}
