@@ -6,6 +6,9 @@ A responsive personal finance dashboard for tracking expenses, monitoring catego
 
 Built with vanilla TypeScript and Vite, without a UI framework or backend, the application demonstrates modular frontend architecture, centralized state management, browser persistence, financial data aggregation and unit-tested business logic.
 
+<img width="1371" height="772" alt="Screenshot 2026-12-02 at 10 32 07 AM" src="https://github.com/user-attachments/assets/b889ea79-fa10-4338-8f17-5d8e0e3839b1" />
+
+
 ## Features
 
 | Module | Functionality |
