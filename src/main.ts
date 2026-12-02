@@ -4,6 +4,7 @@ import { mountToast } from './components/toast';
 import { initRouter } from './router';
 import { store } from './state/store';
 import { budgetsView } from './views/budgets';
+import { footerView } from './views/footer';
 import { goalsView } from './views/goals';
 import { headerView } from './views/header';
 import { historyView } from './views/history';
@@ -20,6 +21,7 @@ const views: View[] = [
   incomeView,
   goalsView,
   historyView,
+  footerView,
 ];
 
 const renderAll = (): void => {

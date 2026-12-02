@@ -1,4 +1,4 @@
-import { createSampleState } from '../data/sample';
+import { createEmptyState } from '../data/emptyState';
 import { defaultMonth } from '../lib/finance';
 import { localStorageAdapter, type StorageAdapter } from '../services/storage';
 import type { AppState } from '../types';
@@ -94,6 +94,6 @@ export class Store {
 }
 
 export const store = new Store(
-  localStorageAdapter.load() ?? createSampleState(),
+  localStorageAdapter.load() ?? createEmptyState(),
   localStorageAdapter,
 );

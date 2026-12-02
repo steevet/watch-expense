@@ -92,15 +92,6 @@
             </div>
             <div class="goal-grid" id="overview-goals"></div>
           </div>
-
-          <p class="note" id="sample-note">
-            This opens with sample data: a student budget for June to November 2026.
-            <button class="link-btn" id="clear-sample" type="button">
-              Clear it and start fresh
-            </button>
-            or
-            <button class="link-btn" id="restore-sample" type="button">restore the sample</button>.
-          </p>
         </div>
       </section>
 
@@ -275,7 +266,10 @@
     </main>
 
     <footer class="app-footer band">
-      <div class="wrap">Entries are stored in this browser. Amounts in Canadian dollars.</div>
+      <div class="wrap app-footer__inner">
+        <span>Entries are stored in this browser. Amounts in Canadian dollars.</span>
+        <button class="link-btn" id="clear-all" type="button">Clear all data</button>
+      </div>
     </footer>
 
     <div class="toast" id="toast" role="status" hidden>

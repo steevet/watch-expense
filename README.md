@@ -16,7 +16,7 @@ Built with **TypeScript** and **Vite**, with no UI framework. The app uses typed
 
 ## Getting started
 
-Requires Node 20+.
+Requires Node 22.12 or newer (Node 24 LTS recommended). With nvm, run `nvm use` to pick up `.nvmrc`.
 
 ```bash
 npm install
@@ -44,7 +44,7 @@ src/
 ├── state/store.ts        # Central store: commit / undo / subscribe / notices
 ├── services/storage.ts   # StorageAdapter interface + localStorage implementation
 ├── lib/finance.ts        # Pure logic: month summaries, budgets, goals, health score
-├── data/sample.ts        # Seeded sample data (six months)
+├── data/emptyState.ts    # The empty state a new user starts with
 ├── charts/trendChart.ts  # SVG income vs. spending chart
 ├── components/           # Toast + shared HTML templates
 ├── views/                # One module per screen (mount + render)
@@ -68,6 +68,6 @@ tests/                    # Vitest unit tests for finance + utils
 | Budgets kept  |     35 | Share of limited categories within their limit |
 | Goal progress |     15 | Average funding across all goals               |
 
-## Sample data
+## Data
 
-The app first opens with six months of seeded sample data. Use **Clear it and start fresh** on the Overview to remove it while keeping the budget limits.
+The app starts empty: no transactions, budget limits or goals. Every amount is entered by the user. **Clear all data** in the footer resets everything (and can be undone from the toast).

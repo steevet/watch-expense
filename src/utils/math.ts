@@ -10,13 +10,4 @@ export function niceStep(raw: number): number {
 export const clamp = (value: number, min: number, max: number): number =>
   Math.min(Math.max(value, min), max);
 
-/** Deterministic PRNG (Park–Miller) so sample data is the same on every load. */
-export function createRandom(seed: number): () => number {
-  let state = seed;
-  return () => {
-    state = (state * 16807) % 2147483647;
-    return state / 2147483647;
-  };
-}
-
 export const roundCents = (amount: number): number => Math.round(amount * 100) / 100;

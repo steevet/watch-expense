@@ -120,6 +120,14 @@
   border-top: 3px solid var(--color-ink);
 }
 
+.app-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
 @media (max-width: 900px) {
   .overview-grid,
   .two-col {

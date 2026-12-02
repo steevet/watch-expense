@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createSampleState } from '../src/data/sample';
+import { createEmptyState } from '../src/data/emptyState';
 import {
   budgetStatus,
   defaultMonth,
@@ -23,7 +23,6 @@ const tx = (overrides: Partial<Transaction>): Transaction => ({
 
 const state = (overrides: Partial<AppState> = {}): AppState => ({
   version: 1,
-  isSample: false,
   transactions: [],
   budgets: {},
   goals: [],
@@ -148,11 +147,23 @@ describe('healthScore', () => {
   });
 });
 
-describe('createSampleState', () => {
-  it('is deterministic and covers six months', () => {
-    const a = createSampleState();
-    const b = createSampleState();
-    expect(a).toEqual(b);
-    expect(monthsWithData(a.transactions)).toHaveLength(6);
+describe('createEmptyState', () => {
+  it('starts with no amounts at all', () => {
+    const empty = createEmptyState();
+    expect(empty.transactions).toEqual([]);
+    expect(empty.budgets).toEqual({});
+    expect(empty.goals).toEqual([]);
+    expect(summarizeMonth(empty.transactions, '2026-12')).toMatchObject({
+      income: 0,
+      spending: 0,
+      net: 0,
+    });
+    expect(healthScore(empty, '2026-12').score).toBe(0);
+  });
+
+  it('returns a fresh object each time', () => {
+    const a = createEmptyState();
+    a.transactions.push(tx({ amount: 10 }));
+    expect(createEmptyState().transactions).toEqual([]);
   });
 });

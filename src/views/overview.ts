@@ -1,11 +1,8 @@
 import { drawTrendChart, type TrendPoint } from '../charts/trendChart';
 import { budgetRow, emptyState, goalCard, kpi } from '../components/templates';
 import { OVERVIEW_BUDGET_ROWS, TREND_MONTHS } from '../constants';
-import { createSampleState } from '../data/sample';
 import { budgetStatus, healthLabel, healthScore, summarizeMonth } from '../lib/finance';
-import { store } from '../state/store';
-import type { AppState } from '../types';
-import { addMonths, currentMonth, monthLong, monthName, monthShort } from '../utils/date';
+import { addMonths, monthLong, monthName, monthShort } from '../utils/date';
 import { qs } from '../utils/dom';
 import { escapeHtml, formatMoney, formatPercent, formatSigned } from '../utils/format';
 import type { View } from './view';
@@ -18,31 +15,9 @@ export function redrawTrendChart(): void {
 
 const chartObserver = new ResizeObserver(() => redrawTrendChart());
 
-/** Drops sample transactions and goals but keeps the budget limits as a starting point. */
-function freshState(state: Readonly<AppState>): AppState {
-  return {
-    version: 1,
-    isSample: false,
-    transactions: [],
-    budgets: { ...state.budgets },
-    goals: [],
-  };
-}
-
 export const overviewView: View = {
   mount() {
     chartObserver.observe(qs('#trend-chart'));
-
-    qs('#clear-sample').addEventListener('click', () => {
-      store.commit((state) => freshState(state), {
-        message: 'Cleared the sample entries and goals; budget limits kept',
-      });
-      store.setMonth(currentMonth());
-    });
-
-    qs('#restore-sample').addEventListener('click', () => {
-      store.commit(() => createSampleState(), { message: 'Sample data restored' });
-    });
   },
 
   render(state, month) {
@@ -63,16 +38,19 @@ export const overviewView: View = {
     const overBudget = Object.entries(state.budgets).filter(
       ([cat, limit]) => limit > 0 && (now.byCategory[cat] ?? 0) > limit,
     );
-    qs('#overview-summary').textContent = !now.count
-      ? 'Add a transaction to see your month take shape.'
-      : overBudget.length
-        ? `${overBudget
-            .map(
-              ([cat, limit]) =>
-                `${cat} went ${formatMoney((now.byCategory[cat] ?? 0) - limit)} over its limit`,
-            )
-            .join('; ')}. Everything else stayed within budget.`
-        : 'Every category stayed within its budget.';
+    const isNewUser = state.transactions.length === 0;
+    qs('#overview-summary').textContent = isNewUser
+      ? 'Start by logging your income and expenses under Transactions, then set monthly limits under Budgets.'
+      : !now.count
+        ? 'Add a transaction to see your month take shape.'
+        : overBudget.length
+          ? `${overBudget
+              .map(
+                ([cat, limit]) =>
+                  `${cat} went ${formatMoney((now.byCategory[cat] ?? 0) - limit)} over its limit`,
+              )
+              .join('; ')}. Everything else stayed within budget.`
+          : 'Every category stayed within its budget.';
 
     // KPI row
     const hasPrev = prev.count > 0;
@@ -94,11 +72,14 @@ export const overviewView: View = {
         formatMoney(now.net),
         now.income ? `${formatPercent(now.savingsRate)} savings rate` : 'No income yet',
       ),
-      kpi(
-        'Health score',
-        `${health.score}<small>/100</small>`,
-        `${healthLabel(health.score)}${healthChange}`,
-      ),
+      // No score until the month has entries; a 0 would read as a verdict.
+      now.count
+        ? kpi(
+            'Health score',
+            `${health.score}<small>/100</small>`,
+            `${healthLabel(health.score)}${healthChange}`,
+          )
+        : kpi('Health score', '—', 'Appears once you log this month'),
     ].join('');
 
     // Budgets: the categories closest to (or over) their limit
@@ -127,8 +108,6 @@ export const overviewView: View = {
     qs('#overview-goals').innerHTML = state.goals.length
       ? state.goals.map((goal) => goalCard(goal, false)).join('')
       : emptyState('No goals yet.');
-
-    qs('#sample-note').hidden = !state.isSample;
 
     // Trend chart: the selected month and the five before it
     trendPoints = Array.from({ length: TREND_MONTHS }, (_, i) => {

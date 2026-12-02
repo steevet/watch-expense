@@ -25,7 +25,6 @@ export type Budgets = Record<string, number>;
 
 export interface AppState {
   version: 1;
-  isSample: boolean;
   transactions: Transaction[];
   budgets: Budgets;
   goals: SavingsGoal[];
