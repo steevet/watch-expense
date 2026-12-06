@@ -15,7 +15,10 @@ export const INCOME_SOURCES = ['Paycheque', 'Freelance', 'Scholarship', 'Gift', 
 export const VIEWS = ['overview', 'transactions', 'budgets', 'income', 'goals', 'history'] as const;
 export type ViewName = (typeof VIEWS)[number];
 
-export const STORAGE_KEY = 'watch-expense:v1';
+//Local storage key for saving the app state. The value is a JSON string of the AppState object.
+// export const STORAGE_KEY = 'watch-expense:v1';
+/** Wait this long after the last change before saving, so quick edits go out as one request. */
+export const SAVE_DELAY_MS = 600;
 
 /** Savings rate that earns full marks in the health score. */
 export const SAVINGS_RATE_TARGET = 0.2;

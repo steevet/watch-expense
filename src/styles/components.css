@@ -283,6 +283,22 @@
   gap: 10px;
 }
 
+.form-hint {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.btn--block {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .segmented {
   display: grid;
   grid-template-columns: 1fr 1fr;

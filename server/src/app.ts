@@ -1,5 +1,10 @@
 import cookieParser from 'cookie-parser';
 import express from 'express';
+import { errorHandler, notFound } from './middleware/errors.js';
+import { authRouter } from './routes/auth.js';
+import { dataRouter } from './routes/data.js';
+
+
 
 /** Builds the Express app. Kept separate from index.ts so tests can use it without a real port. */
 export function createApp() {
@@ -12,6 +17,11 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
   });
+  app.use('/api/auth', authRouter);
+  app.use('/api/data', dataRouter);
+
+  app.use('/api', notFound);
+  app.use(errorHandler); // must be last
 
   return app;
 }

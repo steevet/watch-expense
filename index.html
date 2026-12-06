@@ -17,6 +17,41 @@
     />
   </head>
   <body>
+    <!-- --------- -->
+     <p class="boot" id="boot">Loading…</p>
+
+<!-- Shown when nobody is signed in -->
+<section class="auth" id="auth-screen" hidden>
+  <div class="auth__card panel">
+    <div class="brand">
+      <svg class="brand__mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="3" />
+        <path d="M15 15V7" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        <path d="M15 15l6 4" stroke="#ff4a1c" stroke-width="3" stroke-linecap="round" />
+      </svg>
+      Watch Expense
+    </div>
+    <h1 id="auth-title">Log in</h1>
+    <p class="lede">Track spending, budgets and savings goals, saved to your account.</p>
+
+    <form class="form" id="auth-form" novalidate>
+      <label for="auth-email">Email</label>
+      <input id="auth-email" type="email" autocomplete="email" required />
+      <label for="auth-password">Password</label>
+      <input id="auth-password" type="password" autocomplete="current-password" required />
+      <p class="form-hint" id="auth-hint" hidden>At least 8 characters.</p>
+      <p class="form-error" id="auth-error" role="alert"></p>
+      <button class="btn btn--block" id="auth-submit" type="submit">Log in</button>
+    </form>
+
+    <p class="auth__switch">
+      <span id="auth-switch-text">New to Watch Expense?</span>
+      <button class="link-btn" id="auth-switch" type="button">Create an account</button>
+    </p>
+  </div>
+</section>
+<!-- ------------ -->
+ <div id="app" hidden>
     <header class="app-header">
       <div class="brand">
         <svg class="brand__mark" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
@@ -32,6 +67,11 @@
         </button>
         <span class="month-nav__label" id="month-label" aria-live="polite"></span>
         <button class="icon-btn" id="month-next" type="button" aria-label="Next month">›</button>
+      </div>
+      <div class="account">
+        <span class="account__email" id="account-email"></span>
+        <span class="account__status" id="save-status" aria-live="polite"></span>
+        <button class="link-btn" id="logout" type="button">Log out</button>
       </div>
     </header>
 
@@ -267,10 +307,11 @@
 
     <footer class="app-footer band">
       <div class="wrap app-footer__inner">
-        <span>Entries are stored in this browser. Amounts in Canadian dollars.</span>
+        <span>Entries are saved to your account. Amounts in Canadian dollars.</span>
         <button class="link-btn" id="clear-all" type="button">Clear all data</button>
       </div>
     </footer>
+    </div>
 
     <div class="toast" id="toast" role="status" hidden>
       <span id="toast-message"></span>
